@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I versi degli animali</title>
+    <meta
+      name="description"
+      content="Trova l'animale giusto in base al suo verso!"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://kit.fontawesome.com/84a58baa96.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <img src="Animali/sfondo.jpg" alt="Collage di sfondo con foto di animali" id="sfondo" />
+    <!-- menu iniziale -->
+    <div id="intro-container" class="container hidden">
+        <h1 class="titolo">I suoni degli animali</h1>
+        <h2 class="sottotitolo">Trova l'animale giusto ascoltando il suo verso!</h2>
+        <button type="button" id="start-button" class="menu-button">INIZIA!</button>
+    </div>
+    <!-- container per counter delle domande -->
+    <div id="gioco-container" class="container hidden">
+        <h2 class="sottotitolo">Domanda n. <span id="domanda-counter">1</span></h2>
+    </div>
+    <!-- container audio e risposte -->
+    <div id="domanda-container" class="container hidden">
+        <!-- container per audio del verso dell'animale e punto interrogativo rosso -->
+        <div id="audio-container">
+            <audio id="audio" class="hidden"></audio>
+            <button type="button" id="play-audio-button"><i class="fa-solid fa-play" style="color: rgb(46, 46, 46);"></i></button>
+            <i id="punto-interrogativo" class="fa-solid fa-question fa-jello" style="color: rgb(200, 0, 0);"></i>
+        </div>
+        
+        <!-- container per le opzioni di risposta -->
+        <div id="opzioni-risposta-container">
+            <img id="opzione1-btn" class="icona-risposta">
+            <img id="opzione2-btn" class="icona-risposta">
+            <img id="opzione3-btn" class="icona-risposta">
+            <img id="opzione4-btn" class="icona-risposta">
+            <img id="opzione5-btn" class="icona-risposta">
+            <img id="opzione6-btn" class="icona-risposta">
+            <img id="opzione7-btn" class="icona-risposta">
+            <img id="opzione8-btn" class="icona-risposta">
+        </div>
+    </div>
+    <!-- schermata con immagine grande su risposta esatta e pulsante per prossima domanda -->
+    <div id="wrapper-risposta-esatta" class="hidden">
+        <img id="immagine-esatta" src="">
+        <h2 class="sottotitolo" id="nome-animale-esatto"></h2>
+        <button type="button" id="prossima-domanda-button"><i class="fa-solid fa-circle-right" style="color: green;"></i></button>
+    </div>
+    <!-- schermata finale -->
+    <div id="finale-container" class="container hidden">
+        <h2 class="sottotitolo">Complimenti!</h2>
+        <h3 class="sottotitolo">Hai risposto a tutte le domande!</h3>
+        <div id="finale-buttons-container">
+            <button type="button" id="restart-button" class="menu-button">Gioca di nuovo</button>
+            <!-- <button type="button" id="menu-button" class="menu-button">Torna all'inizio</button> Magari aggiungere in una versione con più tipi di giochi -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
