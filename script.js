@@ -3,6 +3,7 @@ const introContainer = document.getElementById("intro-container"); // menu inizi
 const startButton = document.getElementById("start-button"); // pulsante INIZIA nel menu iniziale introContainer
 const giocoContainer = document.getElementById("gioco-container"); // container per counter delle domande, audio e risposte
 const domandaCounter = document.getElementById("domanda-counter"); // span per il counter delle domande in giocoContainer
+const domandaCounterMobile = document.getElementById("domanda-counter-mobile"); // span per il counter delle domande in giocoContainer - versione mobile
 const domandaContainer = document.getElementById("domanda-container"); // container per audio e risposte in giocoContainer
 const audioElement = document.getElementById("audio"); // elemento HTML audio dell'animale in domandaContainer in giocoContainer
 const playAudioButton = document.getElementById("play-audio-button"); // pulsante per riprodurre l'audio in domandaContainer in giocoContainer
@@ -108,6 +109,7 @@ async function iniziaGioco() {
     introContainer.classList.add("hidden");
     giocoContainer.classList.remove("hidden");
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
+    domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
     await menuInAnimation(giocoContainer);
     domandaContainer.classList.remove("hidden");
     menuInAnimation(domandaContainer);
@@ -120,6 +122,7 @@ function mostraDomanda() {
     // risposte[domandaCorrente-1] è la risposta esatta
     // la schermata ha già avuto l'animazione di entrata - qui carico audio e icone e faccio partire l'audio
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
+    domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
     audioElement.src = risposte[domandaCorrente-1].audio;
     
 
@@ -180,7 +183,11 @@ function mostraDomanda() {
 
 
     // faccio partire in automatico la prima volta l'audio del verso dell'animale
-    setTimeout(() => audioElement.play(), 200);
+    if (domandaCorrente === 1) {
+        setTimeout(() => audioElement.play(), 400);
+    } else {
+        setTimeout(() => audioElement.play(), 200);
+    }
     // aggiungo eventlisteners per i nuovi elementi (ho rimosso gli eventlisteners per gli elementi precedenti dopo la precedente risposta esatta)
     playAudioButton.addEventListener("click", playAudio);
     opzioniRisposta.forEach(opzione => {
@@ -306,6 +313,7 @@ restartButton.addEventListener("click", async () => {
     finaleContainer.classList.add("hidden");
     giocoContainer.classList.remove("hidden");
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
+    domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
     await menuInAnimation(giocoContainer);
     domandaContainer.classList.remove("hidden");
     await menuInAnimation(domandaContainer);

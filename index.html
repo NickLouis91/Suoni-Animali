@@ -10,6 +10,11 @@
       content="Trova l'animale giusto in base al suo verso!"
     />
     <link rel="stylesheet" href="styles.css" />
+    <!-- font Comic Neue per mobile -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- pulsanti play, prossima domanda, e punto interrogativo da fontawesome -->
     <script src="https://kit.fontawesome.com/84a58baa96.js" crossorigin="anonymous"></script>
   </head>
   <body>
@@ -31,6 +36,7 @@
             <audio id="audio" class="hidden"></audio>
             <button type="button" id="play-audio-button"><i class="fa-solid fa-play" style="color: rgb(46, 46, 46);"></i></button>
             <i id="punto-interrogativo" class="fa-solid fa-question fa-jello" style="color: rgb(200, 0, 0);"></i>
+            <span class="sottotitolo" id="domanda-counter-mobile">1</span>
         </div>
         
         <!-- container per le opzioni di risposta -->
