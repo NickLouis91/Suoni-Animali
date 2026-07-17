@@ -110,7 +110,9 @@ async function iniziaGioco() {
     giocoContainer.classList.remove("hidden");
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
     domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
-    menuInAnimation(giocoContainer); // ATTENZIONE - rimosso await per bug in caso di visualizzazione in mobile (nel quale questo menu è sempre hidden e procurava un blocco dell'esecuzione)
+    if (window.innerWidth > 720) {
+        await menuInAnimation(giocoContainer); // ATTENZIONE - aggiunta verifica del width perchè dà problemi su mobile per sovrascrizione dello stile display in css
+    }
     domandaContainer.classList.remove("hidden");
     menuInAnimation(domandaContainer);
     // mostra la prima domanda
@@ -314,7 +316,9 @@ restartButton.addEventListener("click", async () => {
     giocoContainer.classList.remove("hidden");
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
     domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
-    await menuInAnimation(giocoContainer);
+    if (window.innerWidth > 720) {
+        await menuInAnimation(giocoContainer); // ATTENZIONE - aggiunta verifica del width perchè dà problemi su mobile per sovrascrizione dello stile display in css
+    }
     domandaContainer.classList.remove("hidden");
     await menuInAnimation(domandaContainer);
     mostraDomanda();
