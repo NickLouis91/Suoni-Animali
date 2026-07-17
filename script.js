@@ -328,6 +328,7 @@ restartButton.addEventListener("click", async () => {
         await menuInAnimation(giocoContainer); // ATTENZIONE - aggiunta verifica del width perchè dà problemi su mobile per sovrascrizione dello stile display in css
     }
     domandaContainer.classList.remove("hidden");
-    await menuInAnimation(domandaContainer);
+    menuInAnimation(domandaContainer);
     mostraDomanda();
 });
+
