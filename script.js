@@ -110,7 +110,7 @@ async function iniziaGioco() {
     giocoContainer.classList.remove("hidden");
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
     domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
-    await menuInAnimation(giocoContainer);
+    menuInAnimation(giocoContainer); // ATTENZIONE - rimosso await per bug in caso di visualizzazione in mobile (nel quale questo menu è sempre hidden e procurava un blocco dell'esecuzione)
     domandaContainer.classList.remove("hidden");
     menuInAnimation(domandaContainer);
     // mostra la prima domanda
