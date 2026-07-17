@@ -107,7 +107,9 @@ async function iniziaGioco() {
     // nascondi introContainer e mostra giocoContainer e domandaContainer con animazioni
     await menuOutAnimation(introContainer);
     introContainer.classList.add("hidden");
-    giocoContainer.classList.remove("hidden");
+    if (window.innerWidth > 720) {
+        giocoContainer.classList.remove("hidden");
+    }
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
     domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
     if (window.innerWidth > 720) {
@@ -297,9 +299,13 @@ function nascondiIcone() {
 
 async function mostraSchermataFinale() {
     // immagine a schermo intero e icone sono già state nascoste
-    menuOutAnimation(giocoContainer); // non metto l'await per far coincidere le due animazioni menuOut su giocoContainer e domandaContainer
+    if (window.innerWidth > 720) {
+        menuOutAnimation(giocoContainer); // non metto l'await per far coincidere le due animazioni menuOut su giocoContainer e domandaContainer
+    }
     await menuOutAnimation(domandaContainer);
-    giocoContainer.classList.add("hidden");
+    if (window.innerWidth > 720) {
+        giocoContainer.classList.add("hidden");
+    }
     domandaContainer.classList.add("hidden");
     finaleContainer.classList.remove("hidden");
     await menuInAnimation(finaleContainer);
@@ -313,7 +319,9 @@ restartButton.addEventListener("click", async () => {
     domandaCorrente = 1;
     await menuOutAnimation(finaleContainer);
     finaleContainer.classList.add("hidden");
-    giocoContainer.classList.remove("hidden");
+    if (window.innerWidth > 720) {
+        giocoContainer.classList.remove("hidden");
+    }
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
     domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
     if (window.innerWidth > 720) {
