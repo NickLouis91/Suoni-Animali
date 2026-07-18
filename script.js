@@ -107,12 +107,12 @@ async function iniziaGioco() {
     // nascondi introContainer e mostra giocoContainer e domandaContainer con animazioni
     await menuOutAnimation(introContainer);
     introContainer.classList.add("hidden");
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 720 && window.innerHeight > 720) {
         giocoContainer.classList.remove("hidden");
     }
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
     domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 720 && window.innerHeight > 720) {
         await menuInAnimation(giocoContainer); // ATTENZIONE - aggiunta verifica del width perchè dà problemi su mobile per sovrascrizione dello stile display in css
     }
     domandaContainer.classList.remove("hidden");
@@ -299,11 +299,11 @@ function nascondiIcone() {
 
 async function mostraSchermataFinale() {
     // immagine a schermo intero e icone sono già state nascoste
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 720 && window.innerHeight > 720) {
         menuOutAnimation(giocoContainer); // non metto l'await per far coincidere le due animazioni menuOut su giocoContainer e domandaContainer
     }
     await menuOutAnimation(domandaContainer);
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 720 && window.innerHeight > 720) {
         giocoContainer.classList.add("hidden");
     }
     domandaContainer.classList.add("hidden");
@@ -319,12 +319,12 @@ restartButton.addEventListener("click", async () => {
     domandaCorrente = 1;
     await menuOutAnimation(finaleContainer);
     finaleContainer.classList.add("hidden");
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 720 && window.innerHeight > 720) {
         giocoContainer.classList.remove("hidden");
     }
     domandaCounter.textContent = domandaCorrente; // span per "Domanda n." - lo metto in più punti per immediatezza di aggiornamento nei vari casi
     domandaCounterMobile.textContent = domandaCorrente; // span per numero della domanda in versione mobile
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 720 && window.innerHeight > 720) {
         await menuInAnimation(giocoContainer); // ATTENZIONE - aggiunta verifica del width perchè dà problemi su mobile per sovrascrizione dello stile display in css
     }
     domandaContainer.classList.remove("hidden");
